@@ -7,7 +7,7 @@
 
 Summary:	Client for the NextCloud cloud storage system
 Name:		nextcloud-client
-Version:	35.0.6
+Version:	35.0.7
 Release:	1
 License:	GPLv2+
 Group:		Graphical desktop/KDE
