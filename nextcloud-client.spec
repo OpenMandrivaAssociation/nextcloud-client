@@ -52,7 +52,10 @@ BuildRequires:	pkgconfig(zlib)
 BuildRequires:	python
 BuildRequires:	texlive
 BuildRequires:	python-sphinx
-BuildRequires:	inkscape
+# State icons are rasterized at configure time. Inkscape exits 127 in the
+# cooker build chroot; upstream accepts rsvg-convert with the same -w/-h/-o
+# arguments, and quiets the converter's own stderr.
+BuildRequires:	librsvg
 Requires:	%{libname} = %{EVRD}
 Recommends:	%{name}-dolphin = %{EVRD}
 BuildSystem:	cmake
@@ -62,6 +65,7 @@ BuildOption:	-DCMAKE_SKIP_INSTALL_RPATH:BOOL=OFF
 BuildOption:	-DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=ON
 # OpenSSL 4 dropped ENGINE; stubs make ENGINE_get_default_RSA() return NULL.
 BuildOption:	-DCMAKE_CXX_FLAGS="%{optflags} -DOPENSSL_ENGINE_STUBS"
+BuildOption:	-DSVG_CONVERTER=/usr/bin/rsvg-convert
 
 %description
 Client for the NextCloud cloud storage system
